@@ -3,6 +3,7 @@ import {SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY} from './config.js';
 const $=s=>document.querySelector(s), esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ready=/^https:\/\/.+/.test(SUPABASE_URL)&&!SUPABASE_URL.includes('YOUR_')&&SUPABASE_PUBLISHABLE_KEY&&!SUPABASE_PUBLISHABLE_KEY.includes('YOUR_');
 const sb=ready?createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY):null;let rows=[],charts={};
+if(window.Chart)Chart.defaults.font.family='"Times New Roman", Times, serif';
 function message(t){$('#admin-message').textContent=t}
 function countBy(values){const m=new Map();values.forEach(v=>{const k=String(v||'Chưa cung cấp');m.set(k,(m.get(k)||0)+1)});return [...m.entries()].sort((a,b)=>b[1]-a[1])}
 function makeChart(id,type,entries,colors){if(charts[id])charts[id].destroy();const canvas=$('#'+id);if(!canvas||!window.Chart)return;charts[id]=new Chart(canvas,{type,data:{labels:entries.map(x=>x[0]),datasets:[{data:entries.map(x=>x[1]),backgroundColor:colors||['#1769aa','#35a6c8','#75c9d5','#f1bd59','#8275d5','#4c9b7a'],borderColor:'#fff',borderWidth:2,borderRadius:type==='bar'?6:0}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:type==='doughnut'||type==='pie',position:'bottom'}},scales:type==='bar'||type==='line'?{y:{beginAtZero:true,ticks:{precision:0}}}:{}}})}
