@@ -20,7 +20,36 @@ if ('IntersectionObserver' in window) {
   }), {rootMargin:'-25% 0px -65% 0px'});
   sections.forEach(section => observer.observe(section));
 }
+
 $('#today-label').textContent = 'Cập nhật pháp luật · 30/11/2026';
+
+// Không gian học tập cá nhân: dùng cùng Supabase, không can thiệp bảng khảo sát ẩn danh.
+const studentPortal = document.createElement('section');
+studentPortal.className = 'student-portal wrap';
+studentPortal.id = 'student-dashboard';
+studentPortal.innerHTML = `<div class="student-portal-head"><div><span class="eyebrow">KHÔNG GIAN CÁ NHÂN</span><h2>Hồ sơ và tiến độ học tập</h2><p class="student-portal-message" id="student-account-state">Đăng nhập để lưu kết quả học tập và theo dõi tiến độ của bạn.</p></div><a class="btn btn-primary" id="student-login-link" href="login.html">Đăng nhập hệ thống →</a></div><div id="student-personal-data"></div></section>`;
+document.querySelector('#home')?.insertAdjacentElement('afterend', studentPortal);
+const safeText = v => String(v ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function loadStudentPortal(){
+ if(!supabase)return;
+ const {data:{session}}=await supabase.auth.getSession();
+ const state=$('#student-account-state'), target=$('#student-personal-data'), login=$('#student-login-link');
+ if(!session){state.textContent='Bạn đang xem với tư cách khách. Đăng nhập để lưu kết quả trắc nghiệm và tiến độ học tập.';return;}
+ const role=session.user.app_metadata?.role||'student';
+ if(role!=='student'){state.textContent='Tài khoản của bạn thuộc vai trò '+role+'. Hãy sử dụng không gian làm việc tương ứng.';login.textContent='Mở không gian của tôi →';login.href=role==='admin'?'admin.html':'lecturer.html';return;}
+ state.textContent='Đang đăng nhập: '+session.user.email;
+ login.textContent='Đăng xuất';login.href='#student-dashboard';login.addEventListener('click',async e=>{e.preventDefault();await supabase.auth.signOut();location.reload();},{once:true});
+ const [{data:attempts},{data:resources},{data:progress}]=await Promise.all([
+  supabase.from('quiz_attempts').select('id,score_percent,correct_answers,total_questions,created_at').eq('user_id',session.user.id).order('created_at',{ascending:false}).limit(5),
+  supabase.from('learning_resources').select('id,title,category,summary,url').eq('is_published',true).order('created_at',{ascending:false}).limit(8),
+  supabase.from('learning_progress').select('resource_id,completed').eq('user_id',session.user.id)
+ ]);
+ const done=new Set((progress||[]).filter(x=>x.completed).map(x=>x.resource_id));
+ target.innerHTML=`<div class="student-portal-grid"><div class="student-mini"><strong>${(attempts||[]).length}</strong><span>Lượt trắc nghiệm gần đây</span></div><div class="student-mini"><strong>${(attempts||[]).length?Math.round(attempts.reduce((a,b)=>a+b.score_percent,0)/attempts.length)+'%':'—'}</strong><span>Điểm trung bình 5 lượt gần nhất</span></div><div class="student-mini"><strong>${done.size}</strong><span>Học liệu đã hoàn thành</span></div></div><h3>Học liệu được giảng viên xuất bản</h3><div class="student-resources">${(resources||[]).map(x=>`<article class="student-resource"><b>${safeText(x.title)}</b><p>${safeText(x.category)} · ${safeText(x.summary)}</p>${x.url?`<a href="${safeText(x.url)}" target="_blank" rel="noopener">Mở tài liệu ↗</a>`:''}<br><button class="btn btn-secondary" data-progress="${x.id}" data-done="${done.has(x.id)}">${done.has(x.id)?'Đã hoàn thành ✓':'Đánh dấu hoàn thành'}</button></article>`).join('')||'<p class="student-portal-message">Chưa có học liệu được xuất bản.</p>'}</div><h3>Lịch sử trắc nghiệm</h3><div class="table-scroll"><table class="admin-table"><thead><tr><th>Thời gian</th><th>Điểm</th><th>Kết quả</th></tr></thead><tbody>${(attempts||[]).map(x=>`<tr><td>${new Date(x.created_at).toLocaleString('vi-VN')}</td><td>${x.score_percent}%</td><td>${x.correct_answers}/${x.total_questions} câu đúng</td></tr>`).join('')||'<tr><td colspan="3">Bạn chưa có lượt trắc nghiệm được lưu.</td></tr>'}</tbody></table></div>`;
+ target.querySelectorAll('[data-progress]').forEach(btn=>btn.addEventListener('click',async()=>{const resource_id=btn.dataset.progress,completed=btn.dataset.done!=='true';const {error}=await supabase.from('learning_progress').upsert({user_id:session.user.id,resource_id,completed,updated_at:new Date().toISOString()},{onConflict:'user_id,resource_id'});if(error){showToast('Chưa lưu được tiến độ. Vui lòng thử lại.');return;}loadStudentPortal();}));
+}
+loadStudentPortal();
+
 
 // Thư viện pháp luật: tìm kiếm/lọc tại trình duyệt; văn bản lịch sử tách riêng.
 const lawList = $('#law-list');
@@ -49,19 +78,19 @@ $('#awareness-list').innerHTML = awareness.map(x => `<article class="awareness-c
 $('#situations-list').innerHTML = situations.map((s,i) => `<article class="scenario-card"><span class="scenario-no">TÌNH HUỐNG ${String(i+1).padStart(2,'0')}</span><h3>${s.title}</h3><p>${s.context}</p><details><summary>Xem gợi ý xử lý và căn cứ ↗</summary><div class="answer"><strong>Gợi ý:</strong> ${s.answer}<br><br><strong>Cơ sở tham khảo:</strong> ${s.basis}</div></details></article>`).join('');
 
 // Trắc nghiệm: xáo trộn câu hỏi, không xáo trộn phương án để giữ chỉ số đáp án.
-let quizQuestions=[], quizIndex=0, quizScore=0, quizLocked=false;
+let quizQuestions=[], quizIndex=0, quizScore=0, quizLocked=false, quizAnswers=[];
 const shuffle = arr => [...arr].sort(() => Math.random() - .5);
-function startQuiz(){ quizQuestions=shuffle(quizBank).slice(0,10);quizIndex=0;quizScore=0;$('#quiz-result').classList.add('hidden');$('#quiz-play').classList.remove('hidden');$('#start-quiz').classList.add('hidden');renderQuestion(); }
+function startQuiz(){ quizQuestions=shuffle(quizBank).slice(0,10);quizIndex=0;quizScore=0;quizAnswers=[];$('#quiz-result').classList.add('hidden');$('#quiz-play').classList.remove('hidden');$('#start-quiz').classList.add('hidden');renderQuestion(); }
 function renderQuestion(){
  const q=quizQuestions[quizIndex];quizLocked=false;
  $('#quiz-play').innerHTML=`<div class="quiz-meta"><span>CÂU ${quizIndex+1} / ${quizQuestions.length}</span><span>Điểm: ${quizScore}</span></div><div class="quiz-progress"><span style="width:${quizIndex/quizQuestions.length*100}%"></span></div><h3 class="quiz-question">${q.q}</h3><div class="quiz-options">${q.a.map((v,i)=>`<button class="quiz-option" data-answer="${i}"><b>${String.fromCharCode(65+i)}.</b> ${v}</button>`).join('')}</div><div id="quiz-explain"></div>`;
  $$('.quiz-option',$('#quiz-play')).forEach(btn=>btn.addEventListener('click',()=>chooseAnswer(Number(btn.dataset.answer))));
 }
-function chooseAnswer(index){if(quizLocked)return;quizLocked=true;const q=quizQuestions[quizIndex];const buttons=$$('.quiz-option',$('#quiz-play'));buttons.forEach((b,i)=>{b.disabled=true;if(i===q.c)b.classList.add('correct');else if(i===index)b.classList.add('wrong')});if(index===q.c)quizScore++;
+function chooseAnswer(index){if(quizLocked)return;quizLocked=true;const q=quizQuestions[quizIndex];quizAnswers.push({question:q.q,selected:index,correct:index===q.c});const buttons=$$('.quiz-option',$('#quiz-play'));buttons.forEach((b,i)=>{b.disabled=true;if(i===q.c)b.classList.add('correct');else if(i===index)b.classList.add('wrong')});if(index===q.c)quizScore++;
  $('#quiz-explain').innerHTML=`<div class="quiz-explain"><b>${index===q.c?'Chính xác!':'Chưa chính xác.'}</b> ${q.e}</div><button class="btn btn-primary" id="next-question">${quizIndex===quizQuestions.length-1?'Xem kết quả':'Câu tiếp theo'} →</button>`;
  $('#next-question').addEventListener('click',()=>{quizIndex++;if(quizIndex<quizQuestions.length)renderQuestion();else showResult()});
 }
-function showResult(){try{const n=Number(sessionStorage.getItem('plhd_quiz_count')||0)+1;sessionStorage.setItem('plhd_quiz_count',String(n));}catch{}const percent=Math.round(quizScore/quizQuestions.length*100);$('#quiz-play').classList.add('hidden');$('#quiz-result').classList.remove('hidden');$('#quiz-result').innerHTML=`<div class="quiz-intro"><div class="quiz-badge">${quizScore}/10<span>ĐIỂM</span></div><div><h3>${percent>=80?'Rất tốt! Bạn đã nắm khá vững kiến thức.':percent>=50?'Bạn đã có nền tảng, hãy tiếp tục củng cố.':'Hãy dành thêm thời gian tìm hiểu pháp luật.'}</h3><p>Bạn trả lời đúng ${quizScore}/${quizQuestions.length} câu. Hãy đọc phần giải thích để ghi nhớ cách xử lý an toàn.</p><button class="btn btn-primary" id="again-quiz">Làm bài khác ↻</button></div></div>`;$('#again-quiz').addEventListener('click',startQuiz);}
+function showResult(){try{const n=Number(sessionStorage.getItem('plhd_quiz_count')||0)+1;sessionStorage.setItem('plhd_quiz_count',String(n));}catch{}const percent=Math.round(quizScore/quizQuestions.length*100);if(supabase){supabase.auth.getUser().then(({data:{user}})=>{if(user&&(user.app_metadata?.role||'student')==='student')supabase.from('quiz_attempts').insert({user_id:user.id,total_questions:quizQuestions.length,correct_answers:quizScore,score_percent:percent,answers:quizAnswers}).then(({error})=>{if(error)console.warn('Không lưu được lịch sử trắc nghiệm:',error);else loadStudentPortal();});});}$('#quiz-play').classList.add('hidden');$('#quiz-result').classList.remove('hidden');$('#quiz-result').innerHTML=`<div class="quiz-intro"><div class="quiz-badge">${quizScore}/10<span>ĐIỂM</span></div><div><h3>${percent>=80?'Rất tốt! Bạn đã nắm khá vững kiến thức.':percent>=50?'Bạn đã có nền tảng, hãy tiếp tục củng cố.':'Hãy dành thêm thời gian tìm hiểu pháp luật.'}</h3><p>Bạn trả lời đúng ${quizScore}/${quizQuestions.length} câu. Hãy đọc phần giải thích để ghi nhớ cách xử lý an toàn.</p><button class="btn btn-primary" id="again-quiz">Làm bài khác ↻</button></div></div>`;$('#again-quiz').addEventListener('click',startQuiz);}
 $('#start-quiz').addEventListener('click',startQuiz);
 
 // Khảo sát: giữ nguyên tên bảng và các trường hiện có. Không lưu khảo sát vào localStorage.
