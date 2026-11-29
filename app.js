@@ -23,6 +23,23 @@ if ('IntersectionObserver' in window) {
 
 $('#today-label').textContent = 'Cập nhật pháp luật · 30/11/2026';
 
+// Bộ đếm lượt truy cập toàn website: mỗi tab ghi nhận một lượt trong một phiên.
+async function updateVisitCounter(){
+ const counter=$('#site-visit-count');if(!counter||!supabase)return;
+ try{
+  if(!sessionStorage.getItem('plhd_visit_recorded')){
+   const {error}=await supabase.from('website_visits').insert({});
+   if(error)throw error;
+   sessionStorage.setItem('plhd_visit_recorded','1');
+  }
+  const {count,error}=await supabase.from('website_visits').select('id',{count:'exact',head:true});
+  if(error)throw error;
+  counter.textContent=Number(count||0).toLocaleString('vi-VN');
+ }catch(error){console.warn('Không tải được bộ đếm lượt truy cập:',error);counter.textContent='Chưa khả dụng';}
+}
+updateVisitCounter();
+
+
 // Không gian học tập cá nhân: dùng cùng Supabase, không can thiệp bảng khảo sát ẩn danh.
 const studentPortal = document.createElement('section');
 studentPortal.className = 'student-portal wrap';
