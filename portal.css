@@ -20,3 +20,12 @@
 .google-mark{font:bold 23px Arial,sans-serif!important;background:conic-gradient(from -45deg,#4285f4 0 25%,#34a853 25% 50%,#fbbc05 50% 75%,#ea4335 75%);background-clip:text;-webkit-background-clip:text;color:transparent}
 .google-note{margin:9px 0 0;text-align:center;color:#71849a;font-size:12px}
 @media(max-width:760px){.portal-intro>p{font-size:15px}.portal-card h2{font-size:26px}}
+
+
+/* Lựa chọn vai trò sau lần đăng nhập đầu tiên */
+.role-choice-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:22px 0}
+.role-choice{display:flex;flex-direction:column;align-items:flex-start;gap:9px;text-align:left;padding:20px 17px;border:1px solid #d8e4f0;border-radius:14px;background:#f8fbff;color:#12345a;cursor:pointer;min-height:155px;transition:.18s}
+.role-choice:hover{border-color:#1769aa;box-shadow:0 8px 22px #0b376014;transform:translateY(-2px)}
+.role-choice:disabled{opacity:.65;cursor:wait;transform:none}
+.role-choice>span{font-size:27px}.role-choice b{font-size:17px}.role-choice small{font-size:13px;line-height:1.5;color:#52657a;font-weight:400}
+@media(max-width:560px){.role-choice-grid{grid-template-columns:1fr}.role-choice{min-height:0}}
