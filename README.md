@@ -1,81 +1,32 @@
-# Pháp luật học đường – Chung tay phòng, chống ma túy
+# PHÁP LUẬT HỌC ĐƯỜNG – bản nâng cấp triển khai
 
-Website tĩnh HTML/CSS/JavaScript, không yêu cầu sinh viên đăng nhập. Có các mục: trang chủ, kiến thức pháp luật, nhận diện nguy cơ, tình huống, trắc nghiệm, khảo sát, hỏi đáp mẫu và nguồn tham khảo.
+## Chức năng
+- Website responsive; thư viện pháp luật có tìm kiếm, lọc theo loại và khu vực văn bản lịch sử.
+- Trắc nghiệm lấy ngẫu nhiên 10 câu từ ngân hàng hiện có; tình huống tương tác dạng mở/đóng.
+- Khảo sát ẩn danh tiếp tục ghi vào bảng `public.survey_responses` hiện hữu.
+- Trang `admin.html`: đăng nhập Supabase Auth, kiểm tra role `app_metadata.role=admin`, biểu đồ phân tích, lọc bảng và xuất CSV.
 
-## 1. Chạy thử trên máy tính
+## Bắt đầu
+1. Giải nén và mở `config.js`.
+2. Điền Project URL và Publishable key của dự án Supabase hiện tại. Không đưa Secret/Service Role key lên trình duyệt.
+3. Triển khai toàn bộ thư mục lên hosting hỗ trợ HTTPS và ES Modules (Vercel/Netlify).
+4. Kiểm tra form khảo sát với một phiếu thử, sau đó xác nhận bản ghi xuất hiện trong đúng bảng hiện tại.
 
-1. Giải nén thư mục.
-2. Mở thư mục `phap-luat-hoc-duong` bằng Visual Studio Code.
-3. Cài extension **Live Server** trong VS Code (nếu muốn chạy thử thuận tiện).
-4. Nhấn chuột phải vào `index.html` → **Open with Live Server**.
-5. Website mở trong trình duyệt.
+## Bảo toàn dữ liệu
+Không có lệnh DROP, TRUNCATE, DELETE hoặc tạo lại bảng. Website vẫn insert các trường `year`, `knowledge`, `exposure`, `channels`, `method`, `suggestion` vào `public.survey_responses`. Trước khi chạy `supabase/policies.sql`, kiểm tra schema và RLS đang áp dụng. Cột `channels` cần tương thích với kiểu dữ liệu thực tế; nếu là `text` thay vì `text[]`, cần chuyển mảng thành chuỗi trong payload.
 
-Có thể mở trực tiếp `index.html` để xem phần giao diện; tuy nhiên nên dùng Live Server vì website dùng JavaScript module.
+## Bảo mật quản trị
+- Cấp role `admin` bằng cơ chế tin cậy phía server/Supabase Dashboard, không dùng `user_metadata`.
+- RLS phải chỉ cho phép `anon` INSERT (nếu phù hợp với chính sách nghiên cứu), không cho `anon` SELECT.
+- Chỉ `authenticated` có `app_metadata.role=admin` được SELECT. Kiểm tra các policy SELECT cũ vì policy permissive có thể cộng dồn quyền.
+- Không đưa thông tin định danh hoặc nội dung nhạy cảm do người khảo sát tự nhập vào báo cáo công khai.
 
-## 2. Đưa mã nguồn lên GitHub bằng trình duyệt (không cần Git)
+## Cập nhật pháp luật
+Danh mục hiện tại được rà soát theo các bản ghi trên Cổng văn bản Chính phủ đến 30/11/2026. Các liên kết văn bản gốc được lưu trong `data/legal-documents.js`. Website không tự động đồng bộ trạng thái hiệu lực; khi có văn bản mới/sửa đổi, người quản trị cần kiểm tra lại CSDL quốc gia về pháp luật và cập nhật dữ liệu. Không xem danh mục trọng tâm là cơ sở dữ liệu đầy đủ.
 
-1. Tạo tài khoản tại https://github.com/
-2. Xác nhận email.
-3. Nhấn dấu `+` góc trên bên phải → **New repository**.
-4. Repository name: `phap-luat-hoc-duong`.
-5. Chọn **Public**, sau đó **Create repository**.
-6. Trong trang repository, chọn **Add file** → **Upload files**.
-7. Mở thư mục đã giải nén trên máy, chọn tất cả file bên trong (index.html, styles.css, app.js, config.js, schema.sql, README.md) và kéo thả vào vùng upload.
-8. Chọn **Commit changes**.
-
-Lưu ý: tải các file nằm bên trong thư mục dự án, không tải file ZIP lên thay cho các file nguồn.
-
-## 3. Đưa website lên Vercel
-
-1. Truy cập https://vercel.com/ và chọn Sign Up / Continue with GitHub.
-2. Cho phép Vercel kết nối GitHub.
-3. Tại Vercel chọn **Add New…** → **Project**.
-4. Chọn repository `phap-luat-hoc-duong` → **Import**.
-5. Framework Preset chọn **Other** nếu hệ thống hỏi. Build Command và Output Directory để trống hoặc theo mặc định cho static site.
-6. Nhấn **Deploy**.
-7. Khi hoàn tất, mở tên miền `.vercel.app` được cấp để kiểm tra website.
-
-Khi cập nhật mã nguồn: tải file mới lên GitHub và commit; Vercel tự triển khai lại.
-
-## 4. Kết nối Supabase để lưu khảo sát tập trung
-
-### Tạo dự án
-
-1. Vào https://supabase.com/ và đăng ký/đăng nhập.
-2. Chọn **New project**, đặt tên dự án và tạo mật khẩu cơ sở dữ liệu mạnh.
-3. Chọn khu vực gần Việt Nam nếu có lựa chọn phù hợp.
-4. Sau khi dự án được tạo, vào **SQL Editor** → **New query**.
-5. Mở file `schema.sql` trong thư mục này, sao chép toàn bộ nội dung, dán vào SQL Editor và nhấn **Run**.
-6. Vào **Project Settings** → **API** (hoặc **Data API / API Keys**, tùy giao diện). Sao chép **Project URL** và **anon/public key** (không dùng service_role/secret key).
-7. Mở file `config.js`, điền:
-   ```js
-   export const SUPABASE_URL = "https://YOUR-PROJECT.supabase.co";
-   export const SUPABASE_ANON_KEY = "YOUR_PUBLIC_ANON_KEY";
-   ```
-8. Lưu `config.js`, tải file đã sửa lên GitHub và commit.
-9. Chờ Vercel triển khai lại. Gửi thử một phiếu khảo sát, sau đó vào Supabase → **Table Editor** → `survey_responses` để kiểm tra dữ liệu.
-
-### Bảo mật quan trọng
-
-- Không bao giờ đưa `service_role` key hoặc secret key vào `config.js`, GitHub hay mã trình duyệt.
-- SQL đã bật Row Level Security và chỉ tạo quyền INSERT cho vai trò `anon`; không cấp quyền đọc công khai.
-- Chủ dự án xem dữ liệu bằng tài khoản Supabase trong Dashboard.
-- Trước khi khảo sát thật, cần thử nghiệm, rà soát câu hỏi, thông báo mục đích thu thập, thời hạn lưu, người được quyền truy cập và phương án xử lý dữ liệu.
-- Hạn chế thu thập dữ liệu nhạy cảm hoặc thông tin định danh nếu không cần thiết.
-
-## 5. Giới hạn của phiên bản hiện tại
-
-- Trợ lý hỏi đáp là bộ câu trả lời mẫu theo từ khóa, **chưa phải AI kết nối API**.
-- Trắc nghiệm chấm điểm tại trình duyệt; số lượt hiển thị trên thiết bị đó, chưa đồng bộ lên máy chủ.
-- Khảo sát lưu cục bộ nếu chưa cấu hình Supabase; khi đã cấu hình thì gửi lên bảng `survey_responses`.
-- Chưa có trang dashboard quản trị riêng. Chủ dự án có thể xem dữ liệu khảo sát trong Supabase Dashboard.
-- Website chưa phải nguồn tư vấn pháp lý chính thức. Cần rà soát, cập nhật căn cứ pháp luật trước khi công bố rộng rãi.
-
-## 6. Cấu trúc thư mục
-
-- `index.html`: nội dung và cấu trúc website.
-- `styles.css`: giao diện responsive.
-- `app.js`: điều hướng, trắc nghiệm, khảo sát, hỏi đáp.
-- `config.js`: cấu hình Supabase public URL/key.
-- `schema.sql`: tạo bảng và chính sách bảo mật dữ liệu.
-- `README.md`: hướng dẫn cài đặt và triển khai.
+## Kiểm thử trước khi công bố
+- Kiểm tra trên điện thoại và máy tính.
+- Gửi phiếu thử, xác nhận dữ liệu cũ không thay đổi và dữ liệu mới được ghi đúng.
+- Đăng nhập bằng tài khoản admin; thử tài khoản thường để xác nhận bị từ chối.
+- Kiểm tra biểu đồ, bộ lọc, CSV tiếng Việt và RLS.
+- Đọc văn bản gốc trước khi dùng làm căn cứ cho nghiên cứu hoặc tư vấn pháp lý.

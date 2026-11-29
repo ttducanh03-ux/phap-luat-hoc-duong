@@ -1,6 +1,4 @@
-// CẤU HÌNH SUPABASE
-// Bản đầu tiên có thể chạy mà không cần Supabase.
-// Khi tạo dự án Supabase, điền Project URL và anon/public key tại đây.
-// KHÔNG BAO GIỜ đưa service_role key hoặc khóa bí mật vào website.
-export const SUPABASE_URL = "sb_secret_xwO5gSQvR3fQwiL7BOuzMg_U5tVT6Cv";
-export const SUPABASE_ANON_KEY = "sb_publishable_YATgIcmSdrXe46mIUPgMDw_ISzg6Y8K";
+// Điền Project URL và Publishable key của dự án Supabase hiện tại.
+// Tuyệt đối không đặt secret key/service_role key trong mã chạy ở trình duyệt.
+export const SUPABASE_URL = 'YOUR_SUPABASE_PROJECT_URL';
+export const SUPABASE_PUBLISHABLE_KEY = 'YOUR_SUPABASE_PUBLISHABLE_KEY';
