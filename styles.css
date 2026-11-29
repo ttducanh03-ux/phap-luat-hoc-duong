@@ -93,3 +93,44 @@ input,select,textarea,button{font-family:"Times New Roman",Times,serif!important
  .student-subdetails>summary{font-size:14px}
  .student-history{min-width:700px}
 }
+
+
+/* Nâng cấp typography và nhấn mạnh các vùng chức năng chính */
+body{font-size:16px;line-height:1.75}
+.topline{font-size:12px}
+.nav-link{font-size:14px}
+.brand b{font-size:16px}.brand small{font-size:10px}
+.kicker,.eyebrow{font-size:12px;letter-spacing:1.35px}
+.hero-copy>p{font-size:17px;line-height:1.85}
+.hero-proof{font-size:13px}
+.btn{font-size:14px;padding:14px 21px}
+.ticker-inner{font-size:14px}.ticker-inner b{font-size:12px}
+.section-head p{font-size:15px}
+.feature h3{font-size:19px}.feature p{font-size:14px}.feature small{font-size:11px}.feature b{font-size:13px}
+.law-card h3{font-size:18px}.law-card p{font-size:14px}.law-card .law-tag{font-size:11px}
+.law-tools input,.law-tools select{font-size:15px}.law-search-label{font-size:13px}
+.awareness-card h3,.scenario-card h3{font-size:18px}
+.awareness-card p,.scenario-card p{font-size:14px}
+.scenario-card summary,.scenario-card .answer{font-size:13px}
+.quiz-intro p{font-size:14px}.quiz-builder label{font-size:14px}
+.quiz-builder input,.quiz-builder select,.quiz-option{font-size:15px}
+.quiz-meta{font-size:13px}.quiz-question{font-size:21px}.quiz-explain{font-size:14px}
+.survey-intro>p{font-size:15px}.privacy-card b{font-size:14px}.privacy-card small{font-size:12px}
+.survey-form>label,.survey-form fieldset{font-size:14px}
+.survey-form select,.survey-form textarea{font-size:14px;padding:12px}
+.radio-line,.check-line,.consent{font-size:13px}
+.resource b{font-size:15px}.resource small{font-size:13px}
+.footer-main>p{font-size:14px}.footer-main>a{font-size:13px}
+.footer-bottom{font-size:12px}.disclaimer{font-size:12px}
+.footer-visits{display:inline-flex;align-items:center;gap:7px;color:#b8d0e6;font-size:14px}
+.footer-visits b{color:#75d7e8;font-size:18px;font-variant-numeric:tabular-nums}
+.feature,.law-card,.awareness-card,.scenario-card,.resource,.quiz-shell,.survey-card{transition:box-shadow .2s,border-color .2s,transform .2s}
+#quiz .quiz-shell{border-top:4px solid #2388d1}
+#survey .survey-card{border-top:4px solid #63d2e5}
+#law .law-tools input:focus,#law .law-tools select:focus{outline:3px solid #73c9e8}
+@media(max-width:680px){
+ body{font-size:15px}.nav-link{font-size:15px}
+ .hero-copy>p{font-size:15px}.hero-proof{font-size:12px}
+ .section-head p{font-size:14px}.feature p,.awareness-card p,.scenario-card p{font-size:13px}
+ .footer-visits{margin-top:8px}
+}
