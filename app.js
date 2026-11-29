@@ -94,7 +94,7 @@ $('#situations-list').innerHTML = situations.map((s,i) => `<article class="scena
 // Trắc nghiệm: xáo trộn câu hỏi, không xáo trộn phương án để giữ chỉ số đáp án.
 let quizQuestions=[], quizIndex=0, quizScore=0, quizLocked=false, quizAnswers=[], publishedQuizQuestions=[];
 const shuffle = arr => [...arr].sort(() => Math.random() - .5);
-function startQuiz(){ quizQuestions=shuffle([...quizBank,...publishedQuizQuestions]).slice(0,10);quizIndex=0;quizScore=0;quizAnswers=[];$('#quiz-result').classList.add('hidden');$('#quiz-play').classList.remove('hidden');$('#start-quiz').classList.add('hidden');renderQuestion(); }
+function startQuiz(){ const source=publishedQuizQuestions.length?publishedQuizQuestions:quizBank; quizQuestions=shuffle(source).slice(0,Math.min(10,source.length));quizIndex=0;quizScore=0;quizAnswers=[];$('#quiz-result').classList.add('hidden');$('#quiz-play').classList.remove('hidden');$('#start-quiz').classList.add('hidden');renderQuestion(); }
 function renderQuestion(){
  const q=quizQuestions[quizIndex];quizLocked=false;
  $('#quiz-play').innerHTML=`<div class="quiz-meta"><span>CÂU ${quizIndex+1} / ${quizQuestions.length}</span><span>Điểm: ${quizScore}</span></div><div class="quiz-progress"><span style="width:${quizIndex/quizQuestions.length*100}%"></span></div><h3 class="quiz-question">${safeText(q.q)}</h3><div class="quiz-options">${q.a.map((v,i)=>`<button class="quiz-option" data-answer="${i}"><b>${String.fromCharCode(65+i)}.</b> ${safeText(v)}</button>`).join('')}</div><div id="quiz-explain"></div>`;
