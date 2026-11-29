@@ -8,3 +8,37 @@
 
 /* Quiz builder controls */
 .quiz-builder{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:22px 0 8px;padding:18px;background:#fff;border:1px solid var(--line);border-radius:13px}.quiz-builder label{display:grid;gap:6px;font-size:11px;font-weight:700;color:#314a63}.quiz-builder input,.quiz-builder select{width:100%;min-width:0;padding:11px 12px;border:1px solid #dce5ee;border-radius:8px;background:#fbfdff;color:#40566e}.quiz-builder button,.quiz-builder .form-message{grid-column:1/-1}.quiz-builder .form-message{margin:0}@media(max-width:680px){.quiz-builder{grid-template-columns:1fr;padding:13px}}
+
+
+/* Giao diện dùng phông chữ Times New Roman thống nhất */
+*,*::before,*::after{font-family:"Times New Roman",Times,serif!important}
+html,body{font-family:"Times New Roman",Times,serif!important}
+body{font-size:16px}
+input,select,textarea,button{font-family:"Times New Roman",Times,serif!important}
+
+/* Thành phần dùng chung cho không gian quản trị và giảng viên */
+.admin-wrap{max-width:1240px;margin:42px auto;padding:0 20px}
+.admin-head{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:22px}
+.admin-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:var(--shadow);margin:18px 0}
+.admin-card h1,.admin-card h2{color:var(--navy);margin-top:0}
+.admin-form{display:grid;gap:12px;max-width:420px}
+.admin-form input,.admin-filter{padding:12px;border:1px solid var(--line);border-radius:9px;background:#fff}
+.admin-note{font-size:13px;color:var(--muted)}
+.admin-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.admin-stat{padding:17px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(145deg,#fff,#f5f9fe)}
+.admin-stat strong{display:block;font-size:27px;color:var(--blue)}
+.admin-stat span{font-size:13px;color:var(--muted)}
+.admin-charts{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.chart-box{min-height:300px;border:1px solid var(--line);border-radius:12px;padding:15px}
+.chart-box h3{font-size:15px;color:var(--navy)}
+.chart-box canvas{max-height:245px}
+.admin-toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}
+.admin-toolbar input,.admin-toolbar select{padding:10px;border:1px solid var(--line);border-radius:8px}
+.admin-table{width:100%;border-collapse:collapse;font-size:13px}
+.admin-table th,.admin-table td{padding:10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.admin-table th{background:#eff6fc;color:var(--navy);position:sticky;top:0}
+.table-scroll{overflow:auto;max-height:560px}
+.admin-actions{display:flex;gap:8px;flex-wrap:wrap}
+.admin-actions .btn{font-size:12px;padding:9px 13px}
+.admin-warning{background:#fff7e8;border:1px solid #f5dfb4;border-radius:10px;padding:12px;color:#77500d;font-size:13px;margin:12px 0}
+@media(max-width:760px){.admin-stats{grid-template-columns:1fr 1fr}.admin-charts{grid-template-columns:1fr}.admin-head{align-items:flex-start;flex-direction:column}.admin-wrap{margin:25px auto;padding:0 14px}.admin-card{padding:16px}}
