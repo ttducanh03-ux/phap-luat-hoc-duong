@@ -8,12 +8,18 @@
 body{position:relative}
 .topline{position:relative;background:linear-gradient(90deg,#082b50,#174f3b 52%,#812638);color:#fff}
 .topline .top-inner{color:#f9e9c7}
+.topline .top-inner{min-height:36px;height:auto;padding-top:3px;padding-bottom:3px}
 .topline:after{
-  content:"✦  MÙA GIÁNG SINH 2026  ✦  CHÀO NĂM MỚI 2027  ✦";
-  display:block;text-align:center;padding:5px 12px 6px;
-  color:#ffe6a6;background:linear-gradient(90deg,#7f1f32,#a52d3e 48%,#176344);
-  border-top:1px solid #ffffff20;border-bottom:1px solid #d9ad5855;
-  font-size:11px;font-weight:700;letter-spacing:1.7px;
+  content:"🎄  GIÁNG SINH 2026  ✦  CHÀO NĂM MỚI 2027  ✨";
+  display:flex;align-items:center;justify-content:center;
+  box-sizing:border-box;width:100%;min-height:62px;
+  padding:13px 20px;text-align:center;white-space:normal;
+  color:#fff3cf;
+  background:linear-gradient(100deg,#741d30 0%,#a52d3e 43%,#176344 100%);
+  border-top:1px solid #ffffff35;border-bottom:3px solid #d9ad58;
+  box-shadow:0 5px 18px #082b5030;
+  font-size:clamp(14px,1.65vw,19px);font-weight:800;
+  letter-spacing:2px;line-height:1.5;text-shadow:0 2px 5px #35101a88;
 }
 .header{border-bottom:2px solid #d9ad5840}
 .brand-icon{background:linear-gradient(145deg,#176344,#9f2638);box-shadow:0 7px 18px #17634430}
@@ -50,7 +56,11 @@ body{position:relative}
 .portal-footer{color:#6d7c89}
 ::selection{background:#d9ad5855}
 @media(max-width:680px){
-  .topline:after{font-size:9px;letter-spacing:1px;padding:6px 8px}
+  .topline .top-inner{min-height:34px}
+  .topline:after{
+    min-height:58px;padding:11px 12px;font-size:13px;
+    letter-spacing:.65px;line-height:1.55;
+  }
   .hero:before{right:0;top:12px;font-size:19px;letter-spacing:5px}
 }
 @media(prefers-reduced-motion:no-preference){
