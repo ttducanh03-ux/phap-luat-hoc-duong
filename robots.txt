@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /lecturer.html
+Disallow: /login.html
+
+Sitemap: https://phap-luat-hoc-duong.vercel.app/sitemap.xml
