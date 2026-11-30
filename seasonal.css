@@ -1,0 +1,59 @@
+/* Mùa lễ hội 2026–2027: lớp trang trí độc lập, không can thiệp dữ liệu hay logic ứng dụng */
+:root{
+  --holiday-red:#9f2638;
+  --holiday-green:#176344;
+  --holiday-gold:#d9ad58;
+  --holiday-cream:#fffaf0;
+}
+body{position:relative}
+.topline{position:relative;background:linear-gradient(90deg,#082b50,#174f3b 52%,#812638);color:#fff}
+.topline .top-inner{color:#f9e9c7}
+.topline:after{
+  content:"✦  MÙA GIÁNG SINH 2026  ✦  CHÀO NĂM MỚI 2027  ✦";
+  display:block;text-align:center;padding:5px 12px 6px;
+  color:#ffe6a6;background:linear-gradient(90deg,#7f1f32,#a52d3e 48%,#176344);
+  border-top:1px solid #ffffff20;border-bottom:1px solid #d9ad5855;
+  font-size:11px;font-weight:700;letter-spacing:1.7px;
+}
+.header{border-bottom:2px solid #d9ad5840}
+.brand-icon{background:linear-gradient(145deg,#176344,#9f2638);box-shadow:0 7px 18px #17634430}
+.hero{background:radial-gradient(circle at 78% 38%,#246b63 0,#124b52 34%,#082b50 76%)}
+.hero:before{
+  content:"✦  ❄  ✧       ❄        ✦";
+  position:absolute;right:5%;top:28px;color:#f5dca0;
+  font-size:clamp(20px,3vw,34px);letter-spacing:14px;opacity:.8;
+  pointer-events:none;z-index:1
+}
+.hero h1 em{color:#f2d28a}
+.kicker,.eyebrow{color:#b5dfc8}
+.btn-primary{background:linear-gradient(110deg,#176344,#23865b);box-shadow:0 9px 25px #17634435}
+.btn-primary:hover{filter:brightness(1.08)}
+.ticker{background:#f7f2e7;border-color:#eadbbd}
+.ticker-inner b,.eyebrow{color:#9f2638}
+.law-band{background:linear-gradient(125deg,#082b50,#14543f)}
+.law-card{border-color:#ffffff30}
+.feature:hover,.resource:hover{border-color:#d9ad58}
+.survey-section{background:linear-gradient(130deg,#082b50,#123f3c)}
+.survey-intro .eyebrow{color:#f2d28a}
+.survey-intro h2 em{color:#f2d28a}
+.quiz-badge{background:linear-gradient(145deg,#176344,#9f2638)}
+.footer{background:linear-gradient(110deg,#061d39,#123d32)}
+.portal-body{background:radial-gradient(circle at 15% 12%,#f8ecd5 0,transparent 32%),linear-gradient(135deg,#f3f6fa,#e9eff6)}
+.portal-symbol,.portal-points>span{background:linear-gradient(145deg,#176344,#9f2638)}
+.portal-intro h1 em{color:#9f2638}
+.portal-role{border-color:#d9ad58;background:#fff8e8;color:#8a5c18}
+.admin-card,.portal-card{border-color:#eadfca}
+.admin-stat{background:linear-gradient(145deg,#fff,#fbf5e9)}
+.admin-stat strong{color:#176344}
+.admin-table th{background:#f5efe2;color:#174b3a}
+.admin-warning{background:#fff7e8;border-color:#ead29b}
+.portal-footer{color:#6d7c89}
+::selection{background:#d9ad5855}
+@media(max-width:680px){
+  .topline:after{font-size:9px;letter-spacing:1px;padding:6px 8px}
+  .hero:before{right:0;top:12px;font-size:19px;letter-spacing:5px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .hero:before{animation:holiday-twinkle 4s ease-in-out infinite alternate}
+  @keyframes holiday-twinkle{from{opacity:.45;transform:translateY(0)}to{opacity:.95;transform:translateY(5px)}}
+}
