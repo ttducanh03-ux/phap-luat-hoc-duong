@@ -202,4 +202,6 @@ body:before{
 @keyframes holiday-snow{from{background-position:0 -220px}to{background-position:0 220px}}
 @media(prefers-reduced-motion:reduce){body:before{animation:none;opacity:.12}html{scroll-behavior:auto}}
 @media(max-width:760px){.hero{background:radial-gradient(circle at 70% 35%,#28634d 0,#124434 48%,#082b26 100%)}}
+.ticker-inner:after{content:"🎄 GIÁNG SINH AN LÀNH · CHÀO NĂM MỚI 2027 ✨";margin-left:auto;white-space:nowrap;color:#9b3543;font-size:10px;font-weight:800;letter-spacing:.35px}
+@media(max-width:760px){.ticker-inner:after{display:none}}
 
