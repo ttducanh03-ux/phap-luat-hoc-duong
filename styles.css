@@ -134,3 +134,72 @@ body{font-size:16px;line-height:1.75}
  .section-head p{font-size:14px}.feature p,.awareness-card p,.scenario-card p{font-size:13px}
  .footer-visits{margin-top:8px}
 }
+
+/* MÙA LỄ HỘI 2026 – CHÀO NĂM MỚI 2027 */
+:root{
+  --holiday-green:#123f32;
+  --holiday-green-deep:#092c25;
+  --holiday-red:#9d3442;
+  --holiday-gold:#d7ad62;
+}
+.topline{background:linear-gradient(90deg,#082c25,#124638 52%,#082c25);color:#f0dfbd}
+.topline:after{content:"";display:block;height:3px;background:linear-gradient(90deg,#9d3442,#d7ad62,#1c694d,#d7ad62,#9d3442)}
+.header{border-bottom-color:#e8dfcf}
+.brand-icon{background:linear-gradient(145deg,#155640,#0b3429);box-shadow:0 7px 18px #123f3230;border:1px solid #d7ad62}
+.nav-link:hover,.nav-link.active{color:#9d3442}
+.hero{background:radial-gradient(circle at 78% 38%,#28634d 0,#124434 38%,#082b26 78%)}
+.hero:after{background-image:linear-gradient(#f5dfb008 1px,transparent 1px),linear-gradient(90deg,#f5dfb008 1px,transparent 1px)}
+.hero h1 em{color:#e8c77e}
+.kicker,.eyebrow{color:#b48b4d}
+.pulse{background:#e8c77e;box-shadow:0 0 0 5px #e8c77e30}
+.btn-primary{background:linear-gradient(110deg,#9b3543,#bd5960);box-shadow:0 9px 25px #792b3744}
+.btn-primary:hover{filter:brightness(1.08)}
+.btn-glass{border-color:#e8c77e70}
+.ticker{background:#f7f1e5;border-bottom-color:#e8dcc5}
+.ticker-inner{color:#52684f}
+.ticker-inner b{color:#9b3543}
+.eyebrow{color:#96713a}
+.feature:hover{border-color:#d8c49d}
+.feature-blue .feature-icon{background:#eaf2eb;color:#246047}
+.feature-violet .feature-icon{background:#f8ecee;color:#9b3543}
+.feature-cyan .feature-icon{background:#edf4e9;color:#467653}
+.feature-gold .feature-icon{background:#fbf2df;color:#a67b32}
+.law-band{background:linear-gradient(125deg,#092c25,#124638)}
+.law-card .law-tag{color:#e6c77e}
+.law-card a{color:#e6c77e}
+.quiz-badge{background:linear-gradient(145deg,#155640,#a13b48)}
+.quiz-progress span{background:#9b3543}
+.survey-section{background:linear-gradient(125deg,#092c25,#123f32)}
+.survey-intro .eyebrow{color:#e6c77e}
+.survey-intro h2 em{color:#e6c77e}
+.survey-count>b{color:#e6c77e}
+.survey-form select:focus,.survey-form textarea:focus{border-color:#b48b4d}
+.radio-line input,.check-line input,.consent input{accent-color:#9b3543}
+.footer{background:#071f1b}
+.resource:hover{border-color:#d8c49d}
+.resource>span{color:#246047;background:#eaf2eb}
+.resource i{color:#9b3543}
+.portal-body{background:linear-gradient(135deg,#f5f1e8,#eaf1eb)}
+.portal-card{border-color:#e7ddc9;box-shadow:0 22px 60px #123f3214}
+.portal-symbol,.portal-points>span{background:linear-gradient(145deg,#155640,#0b3429);border:1px solid #d7ad62}
+.portal-intro h1 em{color:#9b3543}
+.portal-form input:focus{border-color:#9b3543;box-shadow:0 0 0 3px #9b354318}
+.google-signin-button:hover{border-color:#c5a66c;box-shadow:0 5px 18px #123f3214}
+.role-choice{border-color:#e7ddc9;background:#fbfaf6;color:#234b3a}
+.role-choice:hover{border-color:#9b3543;box-shadow:0 8px 22px #792b3714}
+.admin-stat strong{color:#246047}
+.admin-stat{background:linear-gradient(145deg,#fff,#f5f7f1)}
+.admin-table th{background:#edf3ed;color:#214b39}
+.admin-card{border-color:#e8e1d3}
+.student-portal{border-color:#e8e1d3}
+.student-mini strong{color:#246047}
+.student-resource a{color:#9b3543}
+body:before{
+  content:"";position:fixed;inset:0;z-index:80;pointer-events:none;opacity:.34;
+  background-image:radial-gradient(2px 2px at 18px 24px,#fff 98%,transparent),radial-gradient(1.5px 1.5px at 82px 116px,#fff 98%,transparent),radial-gradient(2px 2px at 154px 66px,#fff 98%,transparent),radial-gradient(1.5px 1.5px at 226px 178px,#fff 98%,transparent);
+  background-size:260px 220px;animation:holiday-snow 24s linear infinite
+}
+@keyframes holiday-snow{from{background-position:0 -220px}to{background-position:0 220px}}
+@media(prefers-reduced-motion:reduce){body:before{animation:none;opacity:.12}html{scroll-behavior:auto}}
+@media(max-width:760px){.hero{background:radial-gradient(circle at 70% 35%,#28634d 0,#124434 48%,#082b26 100%)}}
+
