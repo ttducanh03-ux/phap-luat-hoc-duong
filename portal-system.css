@@ -1,0 +1,104 @@
+/* PHÁP LUẬT HỌC ĐƯỜNG — Design system 2027
+   Lớp giao diện bổ sung; không thay đổi dữ liệu, API hay luồng xác thực. */
+:root{
+ --plh-navy:#102b4e;--plh-blue:#1d5f9f;--plh-teal:#137d7a;--plh-gold:#c59a45;
+ --plh-ink:#1d2d40;--plh-muted:#65758a;--plh-line:#e3eaf1;--plh-bg:#f4f7fa;
+ --plh-surface:#fff;--plh-radius:16px;--plh-shadow:0 14px 38px rgba(16,43,78,.08);
+}
+html{scroll-padding-top:100px}
+body{color:var(--plh-ink);background:var(--plh-bg)}
+.topline{background:var(--plh-navy);color:#dce8f4;letter-spacing:.45px}
+.topline:after{display:none!important}
+.topline .top-inner{min-height:34px;height:auto;padding:5px 0;color:#dce8f4}
+.header{background:rgba(255,255,255,.96);backdrop-filter:blur(14px);border-bottom:1px solid var(--plh-line);box-shadow:0 4px 20px rgba(16,43,78,.035)}
+.brand-icon{background:linear-gradient(145deg,var(--plh-navy),var(--plh-teal));border-radius:13px}
+.brand b{color:var(--plh-navy);letter-spacing:.7px}
+.brand small{color:#75869a}
+.header nav{gap:clamp(10px,1.5vw,22px)}
+.nav-link{font-size:12px;color:#50647b}
+.nav-link:hover,.nav-link.active{color:var(--plh-teal)}
+.hero{background:radial-gradient(ellipse at 82% 28%,#236a80 0,#174b6b 35%,#102b4e 78%)}
+.hero:before{display:none}
+.hero:after{opacity:.45}
+.hero h1 em{color:#8dd8d0}
+.kicker,.eyebrow{color:#218b87}
+.hero .kicker{color:#a8e4db}
+.btn{border-radius:10px;min-height:44px}
+.btn-primary{background:linear-gradient(110deg,#155b91,#16847f);box-shadow:0 8px 22px rgba(19,125,122,.2)}
+.btn-primary:hover{filter:brightness(1.08)}
+.btn-secondary{background:#edf3f8;color:var(--plh-navy);border:1px solid #dce6ef}
+.btn-glass{border-color:#ffffff55}
+.ticker{background:#eaf2f6;border-color:#dbe7ed}
+.ticker-inner b{color:var(--plh-teal)}
+.section{background:transparent}
+.section-head h2,.survey-intro h2{color:var(--plh-navy)}
+.feature,.resource,.scenario-card,.awareness-card,.quiz-shell,.survey-card,.portal-card,.admin-card,.student-portal,.chart-box{
+ border-radius:var(--plh-radius);box-shadow:0 5px 20px rgba(16,43,78,.035)
+}
+.feature{border-color:var(--plh-line);min-height:226px}
+.feature:hover,.resource:hover{border-color:#a8cfcd;box-shadow:var(--plh-shadow)}
+.feature-icon{border-radius:13px}
+.feature b,.resource i{color:var(--plh-teal)}
+.law-band{background:linear-gradient(125deg,#102b4e,#145b67)}
+.survey-section{background:linear-gradient(130deg,#102b4e,#145b67)}
+.quiz-badge{background:linear-gradient(145deg,#155b91,#16847f)}
+.footer{background:#0c223d}
+.portal-body{background:radial-gradient(circle at 12% 10%,#e4f1f1 0,transparent 30%),linear-gradient(135deg,#f5f8fb,#eaf0f5)}
+.portal-login{gap:clamp(28px,6vw,76px)}
+.portal-intro h1{color:var(--plh-navy)}
+.portal-intro h1 em{color:var(--plh-teal)}
+.portal-points>span,.portal-symbol{background:linear-gradient(145deg,var(--plh-navy),var(--plh-teal));border-radius:14px}
+.portal-card{border:1px solid var(--plh-line);box-shadow:0 22px 60px rgba(16,43,78,.1)}
+.portal-card h2{color:var(--plh-navy)}
+.portal-form input:focus{border-color:var(--plh-teal);box-shadow:0 0 0 3px rgba(19,125,122,.12)}
+.google-signin-button{border-radius:10px}
+.role-choice{border-radius:14px;background:#f7fafc;border-color:#dce7ee}
+.role-choice:hover{border-color:var(--plh-teal);box-shadow:0 10px 24px rgba(19,125,122,.1)}
+.admin-wrap{max-width:1320px}
+.admin-head h1,.admin-card h1,.admin-card h2,.chart-box h3{color:var(--plh-navy)}
+.admin-card{border-color:var(--plh-line);box-shadow:var(--plh-shadow)}
+.admin-stat{border:1px solid var(--plh-line);border-radius:13px;background:linear-gradient(145deg,#fff,#f6fafb)}
+.admin-stat strong{color:var(--plh-teal)}
+.admin-table{font-size:13px}
+.admin-table th{background:#edf4f7;color:var(--plh-navy)}
+.admin-table td{color:#34485e}
+.admin-table tr:hover td{background:#f8fbfc}
+.admin-toolbar input:focus,.admin-toolbar select:focus{outline:2px solid rgba(19,125,122,.18);border-color:var(--plh-teal)}
+.portal-role{border-radius:999px}
+.portal-record{border-radius:12px}
+.student-portal{border-color:var(--plh-line)}
+.student-mini,.student-resource{border-radius:12px}
+.portal-footer{background:#fff}
+#portal-theme-toggle{
+ position:fixed;z-index:90;left:18px;bottom:18px;display:inline-flex;align-items:center;gap:8px;
+ border:1px solid #d8e3ec;border-radius:999px;padding:10px 14px;background:rgba(255,255,255,.96);
+ color:var(--plh-navy);font:700 13px "Times New Roman",serif;box-shadow:0 8px 24px rgba(16,43,78,.12);cursor:pointer
+}
+#portal-theme-toggle:hover{border-color:var(--plh-teal);transform:translateY(-2px)}
+#portal-theme-toggle .theme-dot{width:9px;height:9px;border-radius:50%;background:var(--plh-teal);display:inline-block}
+body[data-season="festive"]{--plh-teal:#176b57;--plh-gold:#c99e4b}
+body[data-season="festive"] .topline{background:linear-gradient(90deg,#102b4e,#176044 65%,#8b2b3a)}
+body[data-season="festive"] .hero{background:radial-gradient(ellipse at 82% 28%,#286b63 0,#174d55 38%,#102b4e 78%)}
+body[data-season="festive"] .hero h1 em{color:#f1d28b}
+body[data-season="festive"] .hero .kicker{color:#f1dba8}
+body[data-season="festive"] .hero:before{
+ display:block;content:"✦  ❄  ✧       ❄        ✦";position:absolute;right:5%;top:28px;
+ color:#f5dca0;font-size:clamp(20px,3vw,34px);letter-spacing:14px;opacity:.85;z-index:1;pointer-events:none
+}
+body[data-season="festive"] .ticker{background:#f8f1e4}
+body[data-season="festive"] .law-band,body[data-season="festive"] .survey-section{background:linear-gradient(125deg,#102b4e,#175943)}
+body[data-season="festive"] .btn-primary{background:linear-gradient(110deg,#176344,#9b3543)}
+body[data-season="festive"] .footer{background:linear-gradient(110deg,#0c223d,#174633)}
+body[data-season="festive"] #portal-theme-toggle .theme-dot{background:#a33343}
+@media(prefers-reduced-motion:no-preference){
+ #portal-theme-toggle{transition:transform .2s,border-color .2s}
+ body[data-season="festive"] .hero:before{animation:plh-sparkle 4s ease-in-out infinite alternate}
+ @keyframes plh-sparkle{from{opacity:.45;transform:translateY(0)}to{opacity:.95;transform:translateY(5px)}}
+}
+@media(max-width:760px){
+ #portal-theme-toggle{left:10px;bottom:10px;padding:9px 12px;font-size:12px}
+ .admin-wrap{padding-left:14px;padding-right:14px}
+ .admin-card{padding:16px}
+ .admin-table{min-width:760px}
+ .portal-login{padding-top:32px;padding-bottom:35px}
+}
