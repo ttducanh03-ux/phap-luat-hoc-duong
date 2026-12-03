@@ -115,8 +115,8 @@ body[data-season="festive"] #plh-festive-banner{display:block}
 .plh-festive-copy strong{font:800 clamp(19px,3vw,30px)/1.2 Arial,sans-serif;letter-spacing:.5px;color:#fff;text-shadow:0 2px 14px #061d18}
 .plh-festive-copy strong i{font-style:normal;color:#f4d58c;padding:0 7px}
 .plh-festive-copy small{font:14px/1.4 "Times New Roman",serif;color:#e8f3eb}
-.plh-countdown{min-width:94px;display:grid;justify-items:center;gap:2px;padding:10px 15px;border:1px solid rgba(255,232,183,.52);border-radius:14px;background:rgba(255,255,255,.1);backdrop-filter:blur(6px);position:relative;z-index:1}
-.plh-countdown span{font:800 30px/1 Arial,sans-serif;color:#ffdf91;font-variant-numeric:tabular-nums}
+.plh-countdown{min-width:260px;display:grid;grid-template-columns:repeat(4,minmax(48px,1fr));align-items:center;justify-items:center;gap:8px;padding:10px 12px;border:1px solid rgba(255,232,183,.52);border-radius:14px;background:rgba(255,255,255,.1);backdrop-filter:blur(6px);position:relative;z-index:1}
+.plh-countdown>div{display:grid;justify-items:center;gap:5px;min-width:0}.plh-countdown span{font:800 30px/1 Arial,sans-serif;color:#ffdf91;font-variant-numeric:tabular-nums}
 .plh-countdown small{font:700 9px Arial,sans-serif;letter-spacing:1.2px;color:#fff}
 .plh-banner-spark{font-size:25px;letter-spacing:9px;color:#f7dfa4;position:absolute;right:30%;top:9px;opacity:.75;pointer-events:none}
 body[data-season="festive"] .hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 82% 28%,#34765b 0,#174f43 36%,#102b4e 82%)}
@@ -131,24 +131,13 @@ body[data-season="festive"] .section-head .eyebrow{color:#a16c29}
 body[data-season="festive"] #plh-snow-layer{display:block}
 .plh-snowflake{position:absolute;top:-28px;color:#fff;text-shadow:0 0 8px rgba(255,255,255,.85);animation:plh-snow-fall 13s linear infinite;will-change:transform}
 @keyframes plh-snow-fall{0%{transform:translate3d(0,-5vh,0) rotate(0deg)}50%{transform:translate3d(24px,52vh,0) rotate(180deg)}100%{transform:translate3d(-12px,110vh,0) rotate(360deg)}}
-#plh-music-control{position:fixed;right:18px;bottom:18px;z-index:95;display:flex;align-items:center;gap:10px;padding:9px 12px;border:1px solid #e3d2a9;border-radius:16px;background:rgba(255,255,255,.97);box-shadow:0 9px 28px rgba(13,43,34,.18);color:#173d32}
-#plh-music-toggle{display:flex;align-items:center;gap:8px;border:0;background:linear-gradient(110deg,#155b40,#9a3040);color:#fff;border-radius:10px;padding:10px 13px;font:700 13px "Times New Roman",serif;cursor:pointer}
-#plh-music-toggle:hover{filter:brightness(1.08);transform:translateY(-1px)}
-#plh-music-toggle.is-playing .plh-music-icon{animation:plh-music-bounce .7s ease-in-out infinite alternate}
-.plh-music-icon{font-size:19px;line-height:1}
-.plh-volume-label{font:12px "Times New Roman",serif;white-space:nowrap}
-#plh-music-volume{width:72px;accent-color:#176447;cursor:pointer}
-@keyframes plh-music-bounce{to{transform:translateY(-3px) rotate(12deg)}}
 @media(max-width:640px){
  .plh-festive-inner{min-height:100px;padding:13px 14px;gap:10px}
  .plh-festive-copy strong{font-size:17px;max-width:265px}
  .plh-festive-copy small{font-size:12px;max-width:260px}
  .plh-festive-kicker{font-size:8px;letter-spacing:1.3px}
- .plh-countdown{min-width:60px;padding:8px}.plh-countdown span{font-size:23px}.plh-countdown small{font-size:7px}
+ .plh-countdown{min-width:220px;padding:8px 6px;gap:3px}.plh-countdown span{font-size:21px}.plh-countdown small{font-size:7px}
  .plh-banner-spark{display:none}
- #plh-music-control{right:8px;bottom:8px;gap:7px;padding:7px 8px}
- #plh-music-toggle{padding:9px 10px;font-size:12px}
- #plh-music-volume{width:52px}.plh-volume-label{display:none}
  #portal-theme-toggle{bottom:72px;left:8px}
 }
-@media(prefers-reduced-motion:reduce){.plh-snowflake,#plh-music-toggle.is-playing .plh-music-icon{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.plh-snowflake{animation:none!important}}
