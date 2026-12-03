@@ -69,13 +69,6 @@ body{color:var(--plh-ink);background:var(--plh-bg)}
 .student-portal{border-color:var(--plh-line)}
 .student-mini,.student-resource{border-radius:12px}
 .portal-footer{background:#fff}
-#portal-theme-toggle{
- position:fixed;z-index:90;left:18px;bottom:18px;display:inline-flex;align-items:center;gap:8px;
- border:1px solid #d8e3ec;border-radius:999px;padding:10px 14px;background:rgba(255,255,255,.96);
- color:var(--plh-navy);font:700 13px "Times New Roman",serif;box-shadow:0 8px 24px rgba(16,43,78,.12);cursor:pointer
-}
-#portal-theme-toggle:hover{border-color:var(--plh-teal);transform:translateY(-2px)}
-#portal-theme-toggle .theme-dot{width:9px;height:9px;border-radius:50%;background:var(--plh-teal);display:inline-block}
 body[data-season="festive"]{--plh-teal:#176b57;--plh-gold:#c99e4b}
 body[data-season="festive"] .topline{background:linear-gradient(90deg,#102b4e,#176044 65%,#8b2b3a)}
 body[data-season="festive"] .hero{background:radial-gradient(ellipse at 82% 28%,#286b63 0,#174d55 38%,#102b4e 78%)}
@@ -89,15 +82,12 @@ body[data-season="festive"] .ticker{background:#f8f1e4}
 body[data-season="festive"] .law-band,body[data-season="festive"] .survey-section{background:linear-gradient(125deg,#102b4e,#175943)}
 body[data-season="festive"] .btn-primary{background:linear-gradient(110deg,#176344,#9b3543)}
 body[data-season="festive"] .footer{background:linear-gradient(110deg,#0c223d,#174633)}
-body[data-season="festive"] #portal-theme-toggle .theme-dot{background:#a33343}
-@media(prefers-reduced-motion:no-preference){
- #portal-theme-toggle{transition:transform .2s,border-color .2s}
- body[data-season="festive"] .hero:before{animation:plh-sparkle 4s ease-in-out infinite alternate}
+body[data-season="festive"] @media(prefers-reduced-motion:no-preference){
+  body[data-season="festive"] .hero:before{animation:plh-sparkle 4s ease-in-out infinite alternate}
  @keyframes plh-sparkle{from{opacity:.45;transform:translateY(0)}to{opacity:.95;transform:translateY(5px)}}
 }
 @media(max-width:760px){
- #portal-theme-toggle{left:10px;bottom:10px;padding:9px 12px;font-size:12px}
- .admin-wrap{padding-left:14px;padding-right:14px}
+  .admin-wrap{padding-left:14px;padding-right:14px}
  .admin-card{padding:16px}
  .admin-table{min-width:760px}
  .portal-login{padding-top:32px;padding-bottom:35px}
@@ -138,6 +128,5 @@ body[data-season="festive"] #plh-snow-layer{display:block}
  .plh-festive-kicker{font-size:8px;letter-spacing:1.3px}
  .plh-countdown{min-width:220px;padding:8px 6px;gap:3px}.plh-countdown span{font-size:21px}.plh-countdown small{font-size:7px}
  .plh-banner-spark{display:none}
- #portal-theme-toggle{bottom:72px;left:8px}
-}
+ }
 @media(prefers-reduced-motion:reduce){.plh-snowflake{animation:none!important}}
