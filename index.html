@@ -18,19 +18,40 @@
   <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="seasonal.css"><script type="module" src="app.js"></script>
 <link rel="stylesheet" href="portal-system.css"><script defer src="theme.js"></script>  <link rel="stylesheet" href="v2.css">
   <script defer src="v2.js"></script>
+  <link rel="stylesheet" href="v2.1.css">
+  <script type="module" src="search-assistant.js"></script>
 </head>
 <body>
   <div class="topline"><div class="wrap top-inner"><span>⚖ NỀN TẢNG GIÁO DỤC PHÁP LUẬT SỐ</span><span id="today-label">Cập nhật kiến thức pháp luật</span></div></div>
   <header class="header"><div class="wrap nav-wrap">
     <a class="brand" href="#home" aria-label="Pháp luật học đường"><span class="brand-icon">§</span><span><b>PHÁP LUẬT HỌC ĐƯỜNG</b><small>HIỂU LUẬT · SỐNG AN TOÀN · TRÁCH NHIỆM</small></span></a>
     <button class="menu-btn" id="menu-btn" aria-label="Mở menu">☰</button>
-    <nav id="nav"><a class="nav-link active" href="#home">Trang chủ</a><a class="nav-link" href="#law">Pháp luật</a><a class="nav-link" href="#awareness">Nhận diện</a><a class="nav-link" href="#situations">Tình huống</a><a class="nav-link" href="#quiz">Trắc nghiệm</a><a class="nav-link" href="#survey">Khảo sát</a><a class="nav-link" href="#resources">Tài liệu</a><a class="nav-link" href="login.html">Đăng nhập</a></nav>
+    <nav id="nav"><a class="nav-link active" href="#home">Trang chủ</a><a class="nav-link" href="#law">Pháp luật</a><a class="nav-link" href="#awareness">Nhận diện</a><a class="nav-link" href="#situations">Tình huống</a><a class="nav-link" href="#quiz">Trắc nghiệm</a><a class="nav-link" href="#survey">Khảo sát</a><a class="nav-link" href="#resources">Tài liệu</a><a class="nav-link" href="student-profile.html">Hồ sơ học tập</a><a class="nav-link" href="login.html">Đăng nhập</a></nav>
   </div></header>
   <main>
     <section class="hero" id="home"><div class="hero-grid wrap"><div class="hero-copy"><div class="kicker"><span class="pulse"></span> HỆ SINH THÁI SỐ GIÁO DỤC PHÁP LUẬT</div><h1>Một nền tảng số.<br><em>Vững vàng</em> tri thức pháp luật.</h1><p>Kết nối học tập, học liệu, thực hành tình huống và nghiên cứu khảo sát trong một không gian số thống nhất; hỗ trợ sinh viên chủ động học tập và giảng viên đồng hành chuyên môn.</p><div class="hero-actions"><a class="btn btn-primary" href="#law">Khám phá kiến thức <span>↗</span></a><a class="btn btn-glass" href="#quiz">Thử thách hiểu biết <span>→</span></a></div><div class="hero-proof"><span>✓ Kiến thức có nguồn dẫn</span><span>✓ Học tập tương tác</span><span>✓ Khảo sát ẩn danh</span></div></div>
       <div class="hero-art" aria-label="Minh họa cán cân công lý và khiên bảo vệ"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="hero-shield"><div class="shield-inner"><span class="scale">⚖</span><b>NHẬN THỨC</b><small>LÀ SỨC MẠNH</small></div></div><div class="float-card card-law"><span>📘</span><div><b>Luật hiện hành</b><small>Tra cứu có căn cứ</small></div></div><div class="float-card card-safe"><span>🛡️</span><div><b>Chủ động phòng ngừa</b><small>Bảo vệ chính mình</small></div></div><div class="art-caption">TRI THỨC · BẢN LĨNH · HÀNH ĐỘNG</div></div>
     </div></section>
     <section class="ticker"><div class="wrap ticker-inner"><b>THÔNG ĐIỆP</b><span>Đừng thử dù chỉ một lần – Đừng tiếp tay dù chỉ một việc – Hãy lên tiếng khi phát hiện nguy cơ.</span></div></section>
+    <section class="global-search-section" id="global-search">
+      <div class="wrap global-search-box">
+        <div class="section-head"><div><span class="eyebrow">UNIFIED LEGAL SEARCH</span><h2>Tìm kiếm toàn hệ thống</h2><p>Tra cứu đồng thời văn bản pháp luật, học liệu đã xuất bản, câu hỏi ôn tập và tình huống thực tiễn.</p></div></div>
+        <form id="global-search-form" class="global-search-form" role="search">
+          <label class="sr-only" for="global-search-input">Từ khóa tìm kiếm toàn hệ thống</label>
+          <input id="global-search-input" type="search" autocomplete="off" maxlength="160" placeholder="Nhập số hiệu văn bản, tên luật, chủ đề hoặc từ khóa…">
+          <button type="submit">Tìm kiếm ↗</button>
+        </form>
+        <div class="global-search-filters" role="group" aria-label="Lọc loại kết quả">
+          <button type="button" data-search-filter="all" aria-pressed="true">Tất cả</button>
+          <button type="button" data-search-filter="law" aria-pressed="false">Văn bản</button>
+          <button type="button" data-search-filter="resource" aria-pressed="false">Học liệu</button>
+          <button type="button" data-search-filter="quiz" aria-pressed="false">Câu hỏi</button>
+          <button type="button" data-search-filter="scenario" aria-pressed="false">Tình huống</button>
+        </div>
+        <p id="global-search-count" class="global-search-count" aria-live="polite"></p>
+        <div id="global-search-results" class="global-search-results" aria-live="polite"><p class="search-empty">Đang nạp kho dữ liệu tra cứu…</p></div>
+      </div>
+    </section>
     <section class="section wrap" id="overview"><div class="section-head"><div><span class="eyebrow">KHÔNG GIAN HỌC TẬP SỐ</span><h2>Khám phá hệ sinh thái Pháp luật học đường</h2><p>Một tài khoản thống nhất, các phân hệ được tổ chức theo vai trò và nhu cầu sử dụng.</p></div></div>
       <div class="feature-grid"><a class="feature feature-blue" href="#law"><span class="feature-icon">§</span><div><small>01 / KNOW THE LAW</small><h3>Thư viện pháp luật</h3><p>Văn bản, nội dung trọng tâm và liên kết nguồn chính thức.</p><b>Khám phá <i>↗</i></b></div></a><a class="feature feature-violet" href="#awareness"><span class="feature-icon">⌕</span><div><small>02 / STAY ALERT</small><h3>Nhận diện nguy cơ</h3><p>Hiểu về chất ma túy, thủ đoạn lôi kéo và dấu hiệu cảnh báo.</p><b>Tìm hiểu <i>↗</i></b></div></a><a class="feature feature-cyan" href="#situations"><span class="feature-icon">◇</span><div><small>03 / TAKE ACTION</small><h3>Tình huống thực tiễn</h3><p>Rèn luyện cách từ chối, ứng phó và tìm kiếm hỗ trợ.</p><b>Thực hành <i>↗</i></b></div></a><a class="feature feature-gold" href="#quiz"><span class="feature-icon">✓</span><div><small>04 / TEST YOURSELF</small><h3>Thử thách kiến thức</h3><p>Câu hỏi trắc nghiệm có giải thích sau mỗi lựa chọn.</p><b>Bắt đầu <i>↗</i></b></div></a></div>
     </section>
