@@ -11,7 +11,7 @@ const supabase = supabaseReady ? createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE
 
 // Điều hướng mobile + trạng thái mục đang xem.
 const nav = $('#nav');
-$('#menu-btn')?.addEventListener('click', () => nav.classList.toggle('open'));
+$('#menu-btn')?.addEventListener('click', () => { nav.classList.toggle('open'); $('#menu-btn').setAttribute('aria-expanded',String(nav.classList.contains('open'))); });
 $$('.nav-link').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
 const sections = $$('main section[id]');
 if ('IntersectionObserver' in window) {
