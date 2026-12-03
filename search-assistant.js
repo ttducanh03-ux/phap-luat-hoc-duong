@@ -10,7 +10,7 @@ const safeUrl=u=>/^https?:\/\//i.test(String(u||''))?String(u):'';
 let corpus=[],activeFilter='all';
 const staticItems=[
  ...legalDocuments.map(x=>({kind:'Văn bản pháp luật',type:'law',title:x.title,code:x.code,summary:x.summary,detail:x.role||x.status,href:x.url,search:[x.code,x.title,x.summary,x.type,x.category].join(' ')})),
- ...(historicalDocuments||[]).map(x=>({kind:'Văn bản tham khảo/lịch sử',type:'law-old',title:x.title,code:x.code,summary:x.summary,detail:x.status||'Cần kiểm tra hiệu lực',href:x.url,search:[x.code,x.title,x.summary,x.type].join(' ')})),
+ ...(historicalDocuments||[]).map(x=>({kind:'Văn bản tham khảo/lịch sử',type:'law',title:x.title,code:x.code,summary:x.summary,detail:x.status||'Cần kiểm tra hiệu lực',href:x.url,search:[x.code,x.title,x.summary,x.type].join(' ')})),
  ...quizBank.map((x,i)=>({kind:'Câu hỏi ôn tập',type:'quiz',title:x.q,summary:x.e,detail:'Câu hỏi '+(i+1),href:'#quiz',search:[x.q,x.e,...x.a].join(' ')})),
  ...situations.map((x,i)=>({kind:'Tình huống thực tiễn',type:'scenario',title:x.title,summary:x.context,detail:x.basis,answer:x.answer,href:'#situations',search:[x.title,x.context,x.answer,x.basis].join(' ')}))
 ];
