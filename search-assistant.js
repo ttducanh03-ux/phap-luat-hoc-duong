@@ -5,7 +5,7 @@ import {quizBank} from './data/quiz-data.js';
 import {situations} from './data/situations.js';
 const sb=createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY),$=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const norm=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').toLocaleLowerCase('vi').trim();
+const norm=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('vi').replace(/đ/g,'d').trim();
 const safeUrl=u=>/^https?:\/\//i.test(String(u||''))?String(u):'';
 let corpus=[],activeFilter='all';
 const staticItems=[
@@ -21,7 +21,7 @@ async function loadCorpus(){
   ['quiz_questions',r=>({kind:'Câu hỏi trắc nghiệm',type:'quiz',title:r.question,summary:r.explanation,detail:(r.topic||'')+' · '+(r.difficulty||''),href:'#quiz',search:[r.question,r.explanation,r.topic,r.difficulty].join(' ')})],
   ['learning_scenarios',r=>({kind:'Tình huống',type:'scenario',title:r.title,summary:r.context,detail:r.legal_basis,answer:r.suggested_action,href:'#situations',search:[r.title,r.context,r.suggested_action,r.legal_basis].join(' ')})]
  ];
- await Promise.all(jobs.map(async([table,map])=>{try{const {data,error}=await sb.from(table).select('*').eq('is_published',true).limit(150);if(!error&&data)corpus.push(...data.map(map));}catch(e){console.warn('Search source unavailable:',table,e);}}));
+ await Promise.all(jobs.map(async([table,map])=>{try{const {data,error}=await sb.from(table).select(table==='learning_resources'?'title,category,summary,url':table==='quiz_questions'?'question,topic,difficulty,explanation':'title,context,suggested_action,legal_basis').eq('is_published',true).limit(150);if(!error&&data)corpus.push(...data.map(map));}catch(e){console.warn('Search source unavailable:',table,e);}}));
 }
 function score(item,q){const hay=norm(item.search||[item.title,item.summary,item.detail].join(' ')),title=norm(item.title),terms=norm(q).split(/\s+/).filter(Boolean);let n=0;for(const t of terms){if(title.includes(t))n+=4;else if(hay.includes(t))n+=1;}return n;}
 function resultHtml(x){const link=safeUrl(x.href);const destination=link?'<a href="'+esc(link)+'" target="_blank" rel="noopener noreferrer">Mở nguồn ↗</a>':'<a href="'+esc(x.href||'#')+'" class="search-jump">Xem nội dung ↗</a>';return '<article class="global-result"><div class="global-result-meta"><span>'+esc(x.kind)+'</span>'+(x.code?'<span>'+esc(x.code)+'</span>':'')+'</div><h3>'+esc(x.title)+'</h3><p>'+esc(x.summary||'')+'</p>'+(x.detail?'<small>'+esc(x.detail)+'</small>':'')+'<div class="global-result-actions">'+destination+'</div></article>';}
