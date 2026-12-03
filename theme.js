@@ -1,6 +1,5 @@
 /* Chủ đề lễ hội và đồng hồ đếm ngược năm mới 2027. */
 (()=>{
- const KEY='plh-season-theme';
  const FESTIVE_DEFAULT=(new Date()>=new Date('2026-12-01T00:00:00') && new Date()<new Date('2027-01-08T00:00:00'));
 
  const $=(tag,attrs={},html='')=>{const el=document.createElement(tag);Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,v));el.innerHTML=html;return el;};
@@ -31,19 +30,9 @@
   for(let i=0;i<24;i++){const flake=$('span',{class:'plh-snowflake'},i%4===0?'✦':'❄');flake.style.left=((i*37)%100)+'%';flake.style.animationDelay=(-(i%12)*1.7)+'s';flake.style.animationDuration=(10+(i%8)*1.8)+'s';flake.style.fontSize=(9+(i%5)*3)+'px';flake.style.opacity=String(.25+(i%5)*.12);layer.appendChild(flake);}
   document.body.appendChild(layer);
  }
- const apply=(mode)=>{
-  document.body.dataset.season=mode;
-  const b=document.getElementById('portal-theme-toggle');
-  if(b){b.setAttribute('aria-pressed',String(mode==='festive'));b.innerHTML=(mode==='festive'?'<span class="theme-dot"></span> Chủ đề thường trực':'<span class="theme-dot"></span> Không khí lễ hội');}
- };
  const init=()=>{
   makeBanner();makeSnow();updateCountdown();setInterval(updateCountdown,1000);
-  const saved=localStorage.getItem(KEY),mode=saved==='standard'?'standard':saved==='festive'?'festive':(FESTIVE_DEFAULT?'festive':'standard');
-  apply(mode);
-  const b=$('button',{id:'portal-theme-toggle',type:'button','aria-label':'Chuyển đổi chủ đề giao diện'});
-  if(!document.getElementById('portal-theme-toggle'))document.body.appendChild(b);
-  apply(mode);
-  b.addEventListener('click',()=>{const next=document.body.dataset.season==='festive'?'standard':'festive';localStorage.setItem(KEY,next);apply(next);});
+  document.body.dataset.season=FESTIVE_DEFAULT?'festive':'standard';
  };
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
