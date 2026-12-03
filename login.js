@@ -4,6 +4,7 @@ const ready=/^https:\/\/.+/.test(SUPABASE_URL)&&SUPABASE_PUBLISHABLE_KEY&&!SUPAB
 const sb=ready?createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY):null;
 const form=document.querySelector('#login-form'),msg=document.querySelector('#login-message');
 let routing=false;
+const studentDestination=()=>new URLSearchParams(location.search).get('next')==='student-profile.html'?'student-profile.html':'index.html';
 function showRoleChoice(user,notice=''){
  document.querySelector('.portal-card').innerHTML=`<div class="portal-symbol">§</div><span class="eyebrow">HOÀN TẤT HỒ SƠ TÀI KHOẢN</span><h2>Bạn là ai?</h2><p class="portal-muted">Chọn vai trò phù hợp để hệ thống thiết lập không gian sử dụng. ${user.email||''}</p>
  ${notice?'<p class="form-message" role="status">'+notice+'</p>':''}
@@ -12,7 +13,7 @@ function showRoleChoice(user,notice=''){
   const b=document.querySelector('#choose-student');b.disabled=true;b.querySelector('small').textContent='Đang lưu lựa chọn...';
   const {error}=await sb.auth.updateUser({data:{portal_choice:'student'}});
   if(error){b.disabled=false;msg.textContent='Không lưu được lựa chọn. '+error.message;return;}
-  location.replace('index.html');
+  location.replace(studentDestination());
  });
  document.querySelector('#choose-lecturer').addEventListener('click',async()=>{
   const b=document.querySelector('#choose-lecturer');b.disabled=true;b.querySelector('small').textContent='Đang gửi yêu cầu...';
@@ -50,6 +51,6 @@ const googleButton=document.querySelector('#google-signin');
 googleButton?.addEventListener('click',async()=>{
  if(!sb){msg.textContent='Chưa cấu hình kết nối Supabase.';return;}
  googleButton.disabled=true;msg.textContent='Đang chuyển đến Google để xác thực...';
- const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:`${location.origin}/login.html`,queryParams:{prompt:'select_account'}}});
+ const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:`${location.origin}/login.html?next=${encodeURIComponent(new URLSearchParams(location.search).get('next')||'')}`,queryParams:{prompt:'select_account'}}});
  if(error){msg.textContent='Chưa thể đăng nhập Google. Hãy thử lại hoặc sử dụng Gmail và mật khẩu website.';googleButton.disabled=false;}
 });
