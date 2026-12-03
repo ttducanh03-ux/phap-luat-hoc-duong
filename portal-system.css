@@ -102,3 +102,53 @@ body[data-season="festive"] #portal-theme-toggle .theme-dot{background:#a33343}
  .admin-table{min-width:760px}
  .portal-login{padding-top:32px;padding-bottom:35px}
 }
+
+
+/* === LỄ HỘI GIÁNG SINH 2026 – CHÀO NĂM MỚI 2027 === */
+#plh-festive-banner{display:none;position:relative;isolation:isolate;overflow:hidden;color:#fff;background:linear-gradient(105deg,#092b25 0%,#14563e 43%,#8d2638 100%);border-bottom:3px solid #d8b56b}
+body[data-season="festive"] #plh-festive-banner{display:block}
+.plh-festive-inner{max-width:1240px;min-height:116px;margin:auto;padding:17px 26px;display:flex;align-items:center;justify-content:space-between;gap:22px;position:relative}
+.plh-festive-inner:before,.plh-festive-inner:after{content:"";position:absolute;pointer-events:none;border:1px solid rgba(255,224,157,.22);border-radius:50%;width:260px;height:260px;right:8%;top:-190px}
+.plh-festive-inner:after{width:190px;height:190px;right:22%;top:-135px}
+.plh-festive-copy{display:grid;gap:5px;position:relative;z-index:1}
+.plh-festive-kicker{font:700 10px/1.4 Arial,sans-serif;letter-spacing:2.2px;color:#f3d99c}
+.plh-festive-copy strong{font:800 clamp(19px,3vw,30px)/1.2 Arial,sans-serif;letter-spacing:.5px;color:#fff;text-shadow:0 2px 14px #061d18}
+.plh-festive-copy strong i{font-style:normal;color:#f4d58c;padding:0 7px}
+.plh-festive-copy small{font:14px/1.4 "Times New Roman",serif;color:#e8f3eb}
+.plh-countdown{min-width:94px;display:grid;justify-items:center;gap:2px;padding:10px 15px;border:1px solid rgba(255,232,183,.52);border-radius:14px;background:rgba(255,255,255,.1);backdrop-filter:blur(6px);position:relative;z-index:1}
+.plh-countdown span{font:800 30px/1 Arial,sans-serif;color:#ffdf91;font-variant-numeric:tabular-nums}
+.plh-countdown small{font:700 9px Arial,sans-serif;letter-spacing:1.2px;color:#fff}
+.plh-banner-spark{font-size:25px;letter-spacing:9px;color:#f7dfa4;position:absolute;right:30%;top:9px;opacity:.75;pointer-events:none}
+body[data-season="festive"] .hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 82% 28%,#34765b 0,#174f43 36%,#102b4e 82%)}
+body[data-season="festive"] .hero:after{content:"🎄";position:absolute;right:3%;bottom:2%;font-size:clamp(80px,13vw,170px);opacity:.17;filter:drop-shadow(0 10px 18px #061d18);pointer-events:none}
+body[data-season="festive"] .hero h1 em{color:#f5d58f;text-shadow:0 2px 18px rgba(0,0,0,.16)}
+body[data-season="festive"] .hero .kicker{display:inline-flex;padding:8px 13px;border:1px solid rgba(245,218,158,.45);border-radius:999px;background:rgba(255,255,255,.09)}
+body[data-season="festive"] .hero .kicker:before{content:"✦";color:#f4d38c;margin-right:8px}
+body[data-season="festive"] .feature{border-top:3px solid #c79b50}
+body[data-season="festive"] .feature-icon{background:linear-gradient(145deg,#175c43,#a43243);color:#fff}
+body[data-season="festive"] .section-head .eyebrow{color:#a16c29}
+#plh-snow-layer{position:fixed;inset:0;z-index:80;overflow:hidden;pointer-events:none;display:none}
+body[data-season="festive"] #plh-snow-layer{display:block}
+.plh-snowflake{position:absolute;top:-28px;color:#fff;text-shadow:0 0 8px rgba(255,255,255,.85);animation:plh-snow-fall 13s linear infinite;will-change:transform}
+@keyframes plh-snow-fall{0%{transform:translate3d(0,-5vh,0) rotate(0deg)}50%{transform:translate3d(24px,52vh,0) rotate(180deg)}100%{transform:translate3d(-12px,110vh,0) rotate(360deg)}}
+#plh-music-control{position:fixed;right:18px;bottom:18px;z-index:95;display:flex;align-items:center;gap:10px;padding:9px 12px;border:1px solid #e3d2a9;border-radius:16px;background:rgba(255,255,255,.97);box-shadow:0 9px 28px rgba(13,43,34,.18);color:#173d32}
+#plh-music-toggle{display:flex;align-items:center;gap:8px;border:0;background:linear-gradient(110deg,#155b40,#9a3040);color:#fff;border-radius:10px;padding:10px 13px;font:700 13px "Times New Roman",serif;cursor:pointer}
+#plh-music-toggle:hover{filter:brightness(1.08);transform:translateY(-1px)}
+#plh-music-toggle.is-playing .plh-music-icon{animation:plh-music-bounce .7s ease-in-out infinite alternate}
+.plh-music-icon{font-size:19px;line-height:1}
+.plh-volume-label{font:12px "Times New Roman",serif;white-space:nowrap}
+#plh-music-volume{width:72px;accent-color:#176447;cursor:pointer}
+@keyframes plh-music-bounce{to{transform:translateY(-3px) rotate(12deg)}}
+@media(max-width:640px){
+ .plh-festive-inner{min-height:100px;padding:13px 14px;gap:10px}
+ .plh-festive-copy strong{font-size:17px;max-width:265px}
+ .plh-festive-copy small{font-size:12px;max-width:260px}
+ .plh-festive-kicker{font-size:8px;letter-spacing:1.3px}
+ .plh-countdown{min-width:60px;padding:8px}.plh-countdown span{font-size:23px}.plh-countdown small{font-size:7px}
+ .plh-banner-spark{display:none}
+ #plh-music-control{right:8px;bottom:8px;gap:7px;padding:7px 8px}
+ #plh-music-toggle{padding:9px 10px;font-size:12px}
+ #plh-music-volume{width:52px}.plh-volume-label{display:none}
+ #portal-theme-toggle{bottom:72px;left:8px}
+}
+@media(prefers-reduced-motion:reduce){.plh-snowflake,#plh-music-toggle.is-playing .plh-music-icon{animation:none!important}}
