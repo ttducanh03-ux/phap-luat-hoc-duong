@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="vi">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0b2545">
+<title>Hồ sơ học tập | Pháp luật học đường</title>
+<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="portal.css"><link rel="stylesheet" href="seasonal.css"><link rel="stylesheet" href="portal-system.css"><link rel="stylesheet" href="v2.css"><link rel="stylesheet" href="v2.1.css">
+<script type="module" src="student-profile.js"></script><script defer src="theme.js"></script><script defer src="v2.js"></script>
+</head><body class="portal-body">
+<div class="topline"><div class="wrap top-inner"><span>PHÁP LUẬT HỌC ĐƯỜNG · HỒ SƠ CÁ NHÂN</span><a href="index.html">← Về trang học tập</a></div></div>
+<header class="header"><div class="wrap nav-wrap"><a class="brand" href="index.html"><span class="brand-icon">§</span><span><b>PHÁP LUẬT HỌC ĐƯỜNG</b><small>HỒ SƠ HỌC TẬP SINH VIÊN</small></span></a><div class="admin-actions"><a class="btn btn-secondary" href="index.html#quiz">Làm trắc nghiệm</a><button class="btn btn-primary" id="student-logout">Đăng xuất</button></div></div></header>
+<main class="admin-wrap student-profile-wrap">
+<div class="admin-head"><div><span class="eyebrow">STUDENT LEARNING PROFILE</span><h1>Hồ sơ học tập của tôi</h1><p class="admin-note" id="student-email">Đang xác thực tài khoản…</p></div><span class="portal-role">KHÔNG GIAN SINH VIÊN</span></div>
+<div id="student-message" class="admin-note" role="status"></div>
+<section class="admin-stats" id="student-stats" aria-label="Tổng quan kết quả học tập"></section>
+<section class="admin-card"><div class="admin-head"><div><h2>Thông tin cá nhân học tập</h2><p class="admin-note">Chỉ bạn có thể xem và cập nhật hồ sơ của mình.</p></div></div>
+<form id="student-profile-form" class="student-profile-form"><label>Họ và tên hiển thị<input name="display_name" maxlength="120" autocomplete="name" required></label><label>Lớp / khóa học<input name="academic_class" maxlength="120" placeholder="Ví dụ: 64B2 Luật học"></label><button class="btn btn-primary" type="submit">Lưu hồ sơ</button><p id="profile-message" class="admin-note" role="status"></p></form></section>
+<section class="admin-card"><div class="admin-head"><div><h2>Tiến độ học liệu</h2><p class="admin-note">Đánh dấu hoàn thành sau khi bạn đã đọc hoặc học xong tài liệu.</p></div></div><div id="student-resource-list" class="student-resource-list"></div></section>
+<section class="admin-card"><div class="admin-head"><div><h2>Lịch sử trắc nghiệm</h2><p class="admin-note">Chỉ hiển thị kết quả thuộc tài khoản đang đăng nhập.</p></div><button class="btn btn-secondary" id="student-export">Xuất lịch sử CSV ↓</button></div><div class="table-scroll"><table class="admin-table"><thead><tr><th>Thời gian</th><th>Bài kiểm tra</th><th>Chủ đề</th><th>Đúng</th><th>Tổng câu</th><th>Điểm</th></tr></thead><tbody id="student-attempt-rows"></tbody></table></div></section>
+</main><footer class="portal-footer wrap">© 2026 · Pháp luật học đường · Dữ liệu cá nhân được giới hạn theo quyền tài khoản.</footer>
+</body></html>
